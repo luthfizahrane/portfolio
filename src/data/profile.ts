@@ -45,7 +45,7 @@ export const profile: Profile = {
   availability: "Open to Software Engineering, ML & EdTech Roles",
   email: "eluthfizahrano@gmail.com",
   cvUrl: "/cv.pdf",
-  siteUrl: "https://your-portfolio.vercel.app",
+  siteUrl: "https://luthfizahran.vercel.app",
   aboutParagraphs: [
     "I am an Information Technology Education (Pendidikan Teknologi Informasi) student passionate about bridging rigorous Machine Learning research, clean Software Engineering, and structured digital pedagogy. Alongside coursework in Natural Language Processing and sentiment analysis, I design interactive Learning Management Systems (Moodle) and informatics instructional packages.",
     "Through my experience as a Laboratory Practicum Assistant and Teaching Practicum (PLP) instructor, I mentor students in algorithms, touch typing, programming, and applied machine learning—producing lesson plans (RPP), student worksheets (LKPD), assessment rubrics, and reproducible lab modules.",
