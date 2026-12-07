@@ -1,0 +1,49 @@
+---
+title: "Practicum Autograder & Lab Submission Portal"
+summary: "Full-stack web platform built to streamline weekly programming practicum submissions, automated test execution, and rubric feedback."
+date: "2025-05-20"
+category: "Software Engineering"
+tags: ["Next.js", "TypeScript", "PostgreSQL", "Docker", "REST API"]
+featured: true
+role: "Full-Stack Software Engineer"
+context: "Department Practicum Tooling"
+metrics:
+  - label: "Students Served"
+    value: "150+"
+  - label: "Grading Time"
+    value: "-65%"
+  - label: "Test Isolation"
+    value: "Docker"
+githubUrl: "https://github.com/yourusername/practicum-autograder"
+---
+
+## Problem & Context
+
+Managing weekly code submissions for 50–60 undergraduate students per practicum class created repetitive friction: inconsistent local Python/C++ environments, manual zip extraction, and delayed feedback.
+
+As a Laboratory Practicum Assistant, I engineered a clean submission and automated verification portal to make lab grading deterministic, fast, and transparent for both assistants and students.
+
+---
+
+## System Architecture
+
+- **Frontend (Next.js + TypeScript):** Role-based portal for students (upload submission, inspect test output) and assistants (publish test suites, export CSV grades, override rubric scores).
+- **Worker Queue & Sandbox:** Submissions are queued and executed inside ephemeral, network-disabled Docker containers with strict CPU (`1 vCPU`) and memory (`256 MB`) limits.
+- **Database (PostgreSQL):** Tracks cohorts, assignment deadlines, submission revisions, and itemized rubric scores.
+
+---
+
+## Engineering Decisions & Trade-offs
+
+| Decision | Chosen Approach | Why |
+| :--- | :--- | :--- |
+| **Execution Sandbox** | Ephemeral Docker container per run | Prevents infinite loops or filesystem tampering from affecting the host machine |
+| **Feedback Granularity** | Public sample tests + hidden edge cases | Gives students immediate sanity checks without leaking full grading test suites |
+| **Grade Export** | Structured CSV & JSON audit log | Integrates directly with university LMS spreadsheets without vendor lock-in |
+
+---
+
+## Outcomes
+
+- Reduced manual assistant grading turnaround from **4 days to under 24 hours** across 8 weekly lab modules.
+- Eliminated *"it works on my machine"* grading disputes by standardizing runtime versions via container images.

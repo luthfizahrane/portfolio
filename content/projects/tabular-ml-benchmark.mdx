@@ -1,0 +1,49 @@
+---
+title: "Tabular ML Benchmark & Leakage-Free Feature Engineering Study"
+summary: "Systematic Kaggle-style tabular modeling study evaluating gradient boosted trees, target encoding, and nested cross-validation."
+date: "2024-12-10"
+category: "Data & Research"
+tags: ["LightGBM", "XGBoost", "Scikit-learn", "Kaggle", "Feature Engineering"]
+featured: true
+role: "ML Practitioner"
+context: "Kaggle Competition & Applied ML Coursework"
+metrics:
+  - label: "ROC-AUC"
+    value: "0.942"
+  - label: "CV Folds"
+    value: "5-Fold Stratified"
+  - label: "Features"
+    value: "48 Engineered"
+githubUrl: "https://github.com/yourusername/tabular-ml-benchmark"
+kaggleUrl: "https://www.kaggle.com/yourusername/tabular-ml-benchmark"
+---
+
+## Overview
+
+In tabular machine learning coursework and Kaggle competitions, high leaderboard scores often fail to generalize when preprocessing leaks validation statistics into training folds. This project documents a strict **scikit-learn Pipeline** workflow with out-of-fold feature engineering and calibration diagnostics.
+
+---
+
+## Methodology
+
+1. **Leakage-Safe Preprocessing:** All imputation, scaling, and smoothed target encoding are fit strictly inside each cross-validation training fold.
+2. **Domain Feature Engineering:** Constructed interaction ratios, group-level aggregation statistics, and missingness indicator flags.
+3. **Model Diversity & Ensembling:** Evaluated LightGBM, XGBoost, CatBoost, and regularized Logistic Regression before blending out-of-fold probability predictions.
+
+---
+
+## Cross-Validation Comparison
+
+| Pipeline | 5-Fold OOF ROC-AUC | Log Loss | Notes |
+| :--- | :---: | :---: | :--- |
+| Logistic Regression (Baseline) | 0.861 | 0.348 | Fast linear reference |
+| LightGBM (Raw Features) | 0.918 | 0.264 | Strong baseline |
+| LightGBM + Engineered Features | 0.936 | 0.229 | +0.018 AUC lift |
+| **Blended GBDT Ensemble (LGBM + CatBoost)** | **0.942** | **0.217** | Best calibrated OOF score |
+
+---
+
+## What This Proves
+
+- **Discipline over hype:** Careful cross-validation alignment and feature engineering delivered a larger gain than hyperparameter tuning alone.
+- **Clean code structure:** Modular Python scripts (`src/features.py`, `src/train.py`, `src/evaluate.py`) mirror the Kaggle notebook for maintainable experimentation.

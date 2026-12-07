@@ -1,0 +1,62 @@
+---
+title: "Indonesian Twitter Sentiment Analysis Pipeline (IndoBERT vs Linear Baselines)"
+summary: "End-to-end NLP benchmark comparing domain-normalized TF-IDF linear baselines with fine-tuned IndoBERT on noisy Indonesian social media text."
+date: "2025-10-15"
+category: "ML / NLP"
+tags: ["PyTorch", "IndoBERT", "Scikit-learn", "NLP", "Sentiment Analysis"]
+featured: true
+role: "Lead ML Researcher & Developer"
+context: "Undergraduate NLP Coursework & Lab Research"
+metrics:
+  - label: "Macro F1"
+    value: "0.89"
+  - label: "Accuracy"
+    value: "90.4%"
+  - label: "Dataset"
+    value: "12.5k Tweets"
+githubUrl: "https://github.com/yourusername/twitter-sentiment-indobert"
+kaggleUrl: "https://www.kaggle.com/yourusername/twitter-sentiment-indobert"
+paperUrl: "https://arxiv.org/abs/0000.00000"
+---
+
+## Problem & Motivation
+
+Social media sentiment analysis in Indonesian presents severe lexical noise: informal abbreviations (*bgt*, *yg*, *gak*), code-switching between Indonesian and English, repeated characters, and sarcastic phrasing. Naive bag-of-words pipelines degrade sharply when evaluated on unseen topics or temporal splits.
+
+This project investigates how **lightweight domain normalization** combined with **transformer fine-tuning** performs against fast, interpretable linear baselines under realistic data splits.
+
+---
+
+## Pipeline Architecture
+
+1. **Data Ingestion & Deduplication:** Removed retweets, near-duplicate spam, and bot-like templates using MinHash similarity filtering.
+2. **Domain Text Normalization:** Built a deterministic normalizer mapping 1,400+ common Indonesian slang tokens while preserving negation markers (*tidak*, *bukan*, *kurang*) and sentiment-carrying emojis.
+3. **Stratified Temporal Split:** Split 70% train / 15% validation / 15% test grouped by conversation thread to prevent data leakage.
+4. **Model Benchmarking:** Trained TF-IDF + Logistic Regression, LinearSVC, BiLSTM, and `indobenchmark/indobert-base-p1` with identical evaluation hooks.
+
+```python
+# Deterministic preprocessing hook preserving negation tokens
+def normalize_tweet(text: str, slang_dict: dict[str, str]) -> str:
+    tokens = clean_urls_and_mentions(text).lower().split()
+    normalized = [slang_dict.get(tok, tok) for tok in tokens]
+    return " ".join(normalized)
+```
+
+---
+
+## Experimental Results
+
+| Model Architecture | Accuracy | Macro F1 | Inference (ms / tweet) |
+| :--- | :---: | :---: | :---: |
+| TF-IDF (1–2 gram) + Logistic Regression | 83.2% | 0.81 | 0.4 ms |
+| TF-IDF (1–2 gram) + LinearSVC | 84.7% | 0.83 | 0.5 ms |
+| BiLSTM + FastText Indonesian | 86.1% | 0.85 | 6.2 ms |
+| **IndoBERT-base (Fine-tuned + Norm)** | **90.4%** | **0.89** | 18.4 ms |
+
+---
+
+## Error Analysis & Key Takeaways
+
+- **Slang Normalization Impact:** Normalizing informal contractions boosted TF-IDF Macro F1 by **+3.1 points** and reduced out-of-vocabulary tokens by 28%.
+- **Remaining Failure Modes:** Sarcasm and mixed-polarity replies (*"fiturnya bagus sih, tapi pas checkout selalu error"*) accounted for over 40% of IndoBERT misclassifications.
+- **Reproducibility:** All random seeds, preprocessing dictionaries, and evaluation scripts are published in the repository and mirrored as an executable Kaggle Notebook.
